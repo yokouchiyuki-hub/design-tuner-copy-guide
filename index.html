@@ -153,6 +153,11 @@
   .video-item{margin:0 0 34px}
   .video-item h3{margin:0 0 8px}
   .video-item video{display:block;width:100%;height:auto;aspect-ratio:1280/900;background:#111;border-radius:12px}
+  .vctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  .vctl button{font:inherit;font-size:15px;font-weight:700;line-height:1.4;min-height:44px;padding:8px 14px;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;cursor:pointer}
+  .vctl button:hover{background:var(--blue-soft)}
+  .video-item video.jsctl{cursor:pointer}
+  .help-q .help-lab{display:block;font-weight:700;margin:0 0 4px}
   .vsteps{margin:10px 0 0;padding-left:1.6em}
   .vnote{font-size:15px;color:var(--sub);margin:0 0 20px}
   table.keys{width:100%;border-collapse:collapse;margin:0 0 20px}
@@ -172,6 +177,7 @@
     .video-item{margin-left:-20px;margin-right:-20px}
     .video-item h3,.video-item .vsteps{margin-left:20px;margin-right:20px}
     .video-item .vsteps{padding-left:1.4em}
+    .video-item .vctl{margin-left:20px;margin-right:20px}
     table.keys,table.keys tbody,table.keys tr,table.keys td{display:block;width:100%}
     table.keys thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
     table.keys tr{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;background:#fff;overflow:hidden}
@@ -217,8 +223,8 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
     <p><span class="nw">design-tuner</span> は、ブラウザの上で文字・色・余白を直接直せる調整パネルです（AI は Claude Code）。このページは、パネルの「自分専用のコピー」を持って使うための、社内向けの案内です。</p>
     <p><b>写しを持つと、本家やほかの人の画面に影響を出さずに、パネルを自分好みに変えられます。</b></p>
     <div class="search" style="margin:20px 0 24px" role="search">
-      <label for="q-hero">知りたいことを探す</label>
-      <input id="q-hero" type="search" placeholder="やりたいこと・困っていることを入力（例：余白、戻す、反映されない）" autocomplete="off" enterkeyhint="search">
+      <label for="q-hero">やりたいこと・困っていることを入力</label>
+      <input id="q-hero" type="search" placeholder="例：余白、戻す、反映されない" autocomplete="off" enterkeyhint="search">
       <div class="chips" id="chips-hero" aria-label="よく調べる言葉"><span class="lab">よく調べる言葉：</span></div>
       <div class="results" id="res-hero" aria-live="polite"></div>
       <p class="vnote" style="margin:10px 0 0">どの画面でも、右下の「ヘルプ」か <kbd>/</kbd> キーで同じ検索が開きます。</p>
@@ -371,16 +377,16 @@ push と、本家への取り込み依頼は、私に確認してから行って
 <section id="video" class="alt">
   <div class="wrap">
     <h2>動画で見る</h2>
-    <p>パネルの基本の使い方を、実際の画面で見られます。画面に入ると自動で動き、外れると止まります。音声はありません。動画は練習用のサイトで撮影しています。</p>
+    <p>パネルの基本の使い方を、実際の画面で見られます。画面に入ると自動で動き、外れると止まります。止めたいときは動画の下のボタンを使います。音声はありません。動画は練習用のサイトで撮影しています。</p>
     <p class="vnote">写しを使う人向けの動画は、「ふだんの使い方」（要望を送る・パネルの更新）と「直しをみんなに広げる」（取り込み依頼）にあります。</p>
     <div class="video-item" id="v-a" data-vid="a-basic">
       <h3>基本：文字の大きさを変えて保存する</h3>
       <video controls muted loop playsinline preload="none" poster="video/a-basic.webp" width="1280" height="900" aria-label="選択モードで見出しを選び、文字サイズを大きくして保存する操作の動画"><source src="video/a-basic.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。下の手順をご覧ください。</video>
-      <ol class="vsteps"><li>「選択モード」を押します。</li><li>直したい見出しをクリックします。</li><li>「文字サイズ」の欄を押して、↑ キーで大きくします（Shift を押しながらで 10 ずつ）。</li><li>お名前を入れて、「保存（ファイルに書き込む）」を押します。</li></ol>
+      <ol class="vsteps"><li>「選択モード」を押します。</li><li>直したい見出しをクリックします。</li><li>「文字サイズ」の欄（font-size）を押して、↑ キーで大きくします（Shift を押しながらで 10 ずつ。動画は 48 から 78 まで）。</li><li>お名前を入れて、「保存（ファイルに書き込む）」を押します。見出しは大きいまま、調整が CSS ファイルに入ります。</li></ol>
     </div><div class="video-item" id="v-b" data-vid="b-text">
       <h3>文章をその場で書き換える</h3>
       <video controls muted loop playsinline preload="none" poster="video/b-text.webp" width="1280" height="900" aria-label="ボタンの文字をダブルクリックして書き換え、確定する操作の動画"><source src="video/b-text.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。下の手順をご覧ください。</video>
-      <ol class="vsteps"><li>「選択モード」を押します。</li><li>書き換えたい文字をダブルクリックします。緑の点線の中で、そのまま書き換えます。</li><li>⌘Enter（Windows は Ctrl+Enter）を押すか、枠の外をクリックして確定します。</li></ol>
+      <ol class="vsteps"><li>「選択モード」を押します。</li><li>書き換えたい文字をダブルクリックします。緑の点線の中で、そのまま書き換えます。</li><li>⌘Enter（Windows は Ctrl+Enter）を押すか、枠の外をクリックして確定します。動画では、ボタンの文字が「資料請求」から「無料でご相談」に変わります。</li></ol>
     </div><div class="video-item" id="v-c" data-vid="c-ask">
       <h3>AI に頼む</h3>
       <video controls muted loop playsinline preload="none" poster="video/c-ask.webp" width="1280" height="900" aria-label="要素を選んで依頼を書き、AI に送って依頼の一覧に並ぶまでの動画"><source src="video/c-ask.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。下の手順をご覧ください。</video>
@@ -388,7 +394,7 @@ push と、本家への取り込み依頼は、私に確認してから行って
     </div><div class="video-item" id="v-d" data-vid="d-range">
       <h3>範囲を囲んでまとめて選ぶ</h3>
       <video controls muted loop playsinline preload="none" poster="video/d-range.webp" width="1280" height="900" aria-label="範囲選択で複数の要素を囲み、まとめて動かす操作の動画"><source src="video/d-range.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。下の手順をご覧ください。</video>
-      <ol class="vsteps"><li>「範囲選択」を押します。</li><li>ページ上をドラッグして、四角で囲みます。</li><li>当たった文字と画像が、まとめて選ばれます。</li><li>← → ↑ ↓ で、まとめて動かせます（Shift を押しながらで 10 ずつ）。</li></ol>
+      <ol class="vsteps"><li>「範囲選択」を押します。</li><li>ページ上をドラッグして、四角で囲みます。</li><li>囲んだ文字やボタンが、まとめて選ばれます。</li><li>← → ↑ ↓ で、まとめて動かせます（Shift を押しながらで 10 ずつ）。</li></ol>
     </div><div class="video-item" id="v-e" data-vid="e-layers">
       <h3>階層から選ぶ</h3>
       <video controls muted loop playsinline preload="none" poster="video/e-layers.webp" width="1280" height="900" aria-label="階層の一覧で行にカーソルを合わせ、該当箇所がオレンジで示されてから選ぶ操作の動画"><source src="video/e-layers.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。下の手順をご覧ください。</video>

@@ -6,14 +6,45 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* ---------- 動画：画面に入ったら再生、外れたら止める ---------- */
+  /* ---------- 動画：画面に入ったら再生、外れたら止める。操作ボタンは映像の外に置く（JS が動くときだけ） ---------- */
   var vids = $$('.video-item video');
+  var userPaused = new WeakMap();
+  function fsOf(v) { return document.fullscreenElement || document.webkitFullscreenElement; }
+  vids.forEach(function (v) {
+    v.removeAttribute('controls'); v.classList.add('jsctl');
+    var tog = h('button', { type: 'button', text: '止める', 'aria-label': 'この動画を止める' });
+    var rst = h('button', { type: 'button', text: '最初から', 'aria-label': 'この動画を最初から見る' });
+    var big = h('button', { type: 'button', text: '大きく見る', 'aria-label': 'この動画を大きな画面で見る' });
+    var bar = h('div', { class: 'vctl' }, [tog, rst, big]);
+    v.insertAdjacentElement('afterend', bar);
+    function label() {
+      var p = v.paused;
+      tog.textContent = p ? '再生' : '止める';
+      tog.setAttribute('aria-label', p ? 'この動画を再生する' : 'この動画を止める');
+    }
+    function play() { userPaused.set(v, false); var r = v.play(); if (r && r.catch) r.catch(function () {}); }
+    function pause() { userPaused.set(v, true); v.pause(); }
+    function toggle() { if (v.paused) play(); else pause(); }
+    tog.addEventListener('click', toggle);
+    v.addEventListener('click', toggle);
+    rst.addEventListener('click', function () { v.currentTime = 0; play(); });
+    big.addEventListener('click', function () {
+      if (v.requestFullscreen) v.requestFullscreen().catch(function () {});
+      else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen();
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();   /* iOS Safari */
+      var r = v.play(); if (r && r.catch) r.catch(function () {});
+    });
+    v.addEventListener('play', label); v.addEventListener('pause', label);
+    document.addEventListener('fullscreenchange', function () { v.controls = fsOf() === v; });
+    document.addEventListener('webkitfullscreenchange', function () { v.controls = fsOf() === v; });
+    label();
+  });
   if ('IntersectionObserver' in window && !reduce) {
     var vio = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var v = e.target;
-        if (e.isIntersecting && e.intersectionRatio >= 0.5) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        else if (!v.paused) v.pause();
+        if (e.isIntersecting && e.intersectionRatio >= 0.5) { if (!userPaused.get(v)) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+        else if (!v.paused && fsOf() !== v) v.pause();
       });
     }, { threshold: [0, 0.5] });
     vids.forEach(function (v) { vio.observe(v); });
@@ -270,13 +301,13 @@
   /* ダイアログ */
   var dlg = null, dbox = null, opener = null;
   function makeDialog() {
-    var input = h('input', { type: 'search', id: 'q-dlg', placeholder: 'やりたいこと・困っていることを入力（例：余白、戻す、反映されない）', autocomplete: 'off', enterkeyhint: 'search', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'res-dlg', 'aria-label': 'ヘルプを検索' });
+    var input = h('input', { type: 'search', id: 'q-dlg', placeholder: '例：余白、戻す、反映されない', autocomplete: 'off', enterkeyhint: 'search', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'res-dlg', 'aria-label': 'やりたいこと・困っていることを入力' });
     var close = h('button', { type: 'button', class: 'help-x', 'aria-label': '閉じる', text: '×' });
     var body = h('div', { class: 'help-body', id: 'res-dlg' });
     var keys = h('div', { class: 'help-keys' }); keys.innerHTML = '<kbd>↑</kbd><kbd>↓</kbd> で選ぶ　<kbd>Enter</kbd> でその場所へ　<kbd>Esc</kbd> で閉じる';
     dlg = h('dialog', { id: 'help', 'aria-labelledby': 'help-ttl' }, [h('div', { class: 'help-in' }, [
       h('div', { class: 'help-top' }, [h('h2', { id: 'help-ttl', text: 'ヘルプ：知りたいことを探す' }), close]),
-      h('div', { class: 'help-q' }, [input]), body, keys])]);
+      h('div', { class: 'help-q' }, [h('label', { for: 'q-dlg', class: 'help-lab', text: 'やりたいこと・困っていることを入力' }), input]), body, keys])]);
     document.body.append(dlg);
     dbox = new Box(input, body, null, LIMIT_DIALOG, 'rd');
     dbox.onEmpty = function () {

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>自分用の design-tuner を持つ（写しの使い方ガイド）</title>
+<meta name="description" content="design-tuner を自分専用のコピー（GitHub のフォーク）で使うための、社内向けの使い方ガイドです。作り方、ふだんの使い方、直しを本家に広げる流れ、困ったときの対処をまとめています。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root{--ink:#1f2328;--sub:#57606a;--line:#d0d7de;--bg:#f6f8fa;--blue:#1f6feb;--blue-soft:#ddf4ff;--orange:#e8590c;--orange-soft:#fff4e5}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;font-size:16px;color:var(--ink);background:#fff;line-height:1.9;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+  a{color:var(--blue)}
+  .wrap{max-width:750px;margin:0 auto;padding:0 20px}
+
+  header.hero{background:var(--bg);padding:56px 0 40px;border-bottom:1px solid var(--line)}
+  .hero h1{font-size:clamp(26px,5.6vw,36px);line-height:1.45;margin:0 0 16px}
+  .hero p{margin:0 0 14px}
+  .words{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:20px 0 0}
+  .words dl{margin:0}
+  .words dt{font-weight:700;margin-top:8px}
+  .words dt:first-child{margin-top:0}
+  .words dd{margin:0;color:var(--sub)}
+
+  nav.toc{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:thin}
+  nav.toc a{flex:none;font-size:15px;line-height:1.5;color:var(--sub);text-decoration:none;padding:4px 14px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+  nav.toc a:hover,nav.toc a:focus-visible{color:var(--blue);border-color:var(--blue)}
+
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  section.alt{background:var(--bg)}
+  h2{font-size:clamp(22px,4.6vw,28px);line-height:1.5;margin:0 0 14px}
+  h3{font-size:18px;line-height:1.6;margin:28px 0 8px}
+  p{margin:0 0 14px}
+  .lead{color:var(--sub)}
+  ul,ol{padding-left:1.4em;margin:0 0 14px}
+  li{margin:0 0 6px}
+  code{font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+  .alt code{background:#fff}
+  b.btn{font-weight:700;background:var(--blue-soft);border-radius:6px;padding:1px 6px;white-space:normal}
+
+  .choice{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin:0 0 18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:0 0 8px}
+  .card.here{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+  .tip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 14px}
+
+  .box{border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:0 0 16px}
+  .box.warn{border-left-color:var(--orange);background:var(--orange-soft)}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+
+  figure.diagram{margin:8px 0 18px;text-align:center}
+  figure.diagram svg{width:100%;max-width:480px;height:auto}
+  figure.diagram figcaption,figure.shot figcaption{color:var(--sub);font-size:15px;line-height:1.7;margin-top:6px;text-align:left}
+  figure.shot{margin:14px 0 18px}
+  figure.shot img{display:block;width:100%;max-width:340px;height:auto;border:1px solid var(--line);border-radius:10px}
+
+  .copybox{position:relative;margin:10px 0 18px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+  .copybox .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 12px}
+  .copybox .bar span{font-size:15px;color:var(--sub)}
+  .copybox pre{margin:0;padding:14px 16px;font:15px/1.8 "Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+  button.copy{font:inherit;font-size:15px;font-weight:700;line-height:1.4;color:#fff;background:var(--blue);border:0;border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer;flex:none}
+  button.copy:hover{background:#1a5fcf}
+  button.copy.done{background:#1a7f37}
+  :focus-visible{outline:3px solid #f0a35e;outline-offset:2px}
+
+  table.say{width:100%;border-collapse:collapse;margin:0 0 14px}
+  table.say th,table.say td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;background:#fff;line-height:1.7}
+  table.say th{background:var(--bg);font-weight:700;white-space:nowrap}
+
+  .steps{list-style:none;padding:0;margin:0 0 14px;counter-reset:s}
+  .steps>li{position:relative;counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 14px 58px;margin:0 0 12px}
+  .steps>li::before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;font-size:16px}
+  .steps>li p:last-child{margin-bottom:0}
+  .steps h3{margin:0 0 4px;font-size:17px}
+
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 10px}
+  summary{cursor:pointer;font-weight:700;font-size:16px;line-height:1.6;padding:12px 16px;list-style-position:inside}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  details .in{padding:12px 16px 4px}
+
+  .ai-steps li{margin:0 0 10px}
+  footer{padding:36px 0 96px;color:var(--sub);font-size:15px}
+  footer p{margin:0 0 8px}
+
+  a.totop{position:fixed;right:14px;bottom:14px;z-index:20;background:var(--blue);color:#fff;text-decoration:none;font-size:15px;font-weight:700;line-height:1.4;padding:11px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  a.totop:hover{background:#1a5fcf}
+  .nw{white-space:nowrap}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  @media (max-width:640px){
+    section{padding:44px 0}
+    .choice{grid-template-columns:1fr}
+    .steps>li{padding:14px 14px 14px 52px}
+    .steps>li::before{left:12px}
+    .copybox .bar{flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '954407957033133');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>自分用の <span class="nw">design-tuner</span> を持つ</h1>
+    <p><span class="nw">design-tuner</span> は、ブラウザの上で文字・色・余白を直接直せる調整パネルです（AI は Claude Code）。このページは、パネルの「自分専用のコピー」を持って使うための、社内向けの案内です。</p>
+    <p><b>写しを持つと、本家やほかの人の画面に影響を出さずに、パネルを自分好みに変えられます。</b></p>
+    <div class="words">
+      <dl>
+        <dt>本家</dt><dd>みんなで使っている、元の <span class="nw">design-tuner</span> のことです。</dd>
+        <dt>写し</dt><dd>本家を、自分の GitHub に作る自分専用のコピーのことです（GitHub の用語では「フォーク」）。</dd>
+        <dt>取り込み依頼</dt><dd>自分の直しを本家に入れてもらうお願いのことです（GitHub の用語では「プルリクエスト」）。</dd>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目次"><div class="wrap">
+  <a href="#which">どっち？</a><a href="#how">しくみ</a><a href="#need">用意するもの</a><a href="#start">はじめかた</a><a href="#daily">ふだんの使い方</a><a href="#share">みんなに広げる</a><a href="#trouble">困ったとき</a><a href="#for-ai">AI 向け</a>
+</div></nav>
+
+<section id="which" class="alt">
+  <div class="wrap">
+    <h2>自分に必要なのはどっち？</h2>
+    <div class="choice">
+      <div class="card">
+        <h3>そのまま使う</h3>
+        <p>本家の <span class="nw">design-tuner</span> を、そのまま使います。調整パネルで見た目を直したいだけなら、こちらです。</p>
+        <p><a href="https://chiba-prh.github.io/design-tuner-guide/">本家のガイドを見る</a></p>
+      </div>
+      <div class="card here">
+        <h3>自分用の写しを使う</h3>
+        <p>パネルそのものの動きを、自分好みに変えたいときです。このページの続きを読んでください。</p>
+      </div>
+    </div>
+    <div class="tip">
+      <p><b>フォントを1つ足したいだけなら、写しは要りません。</b>Claude Code に「このフォントを選べるようにして」と頼めば、そのサイトだけに足してくれます（サイト側の設定に入るので、パネルの更新で消えません）。</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>しくみ</h2>
+    <p>本家の直しは、自分の写しを通って、自分のサイトのパネルに届きます。写しで直したものは、「取り込み依頼」で本家に返せます。</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 380 470" role="img" aria-labelledby="dgt dgd" xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans, Yu Gothic UI, Meiryo, system-ui, sans-serif">
+        <title id="dgt">本家と写しとパネルの関係</title>
+        <desc id="dgd">本家から自分の写しへ、パネルの更新で新しい直しが届きます。写しから自分のサイトのパネルへ、パネルに反映するで入れ替わります。自分の写しから本家へは、取り込み依頼を出せます。</desc>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6feb"/></marker>
+          <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker>
+        </defs>
+        <rect x="10" y="10" width="290" height="92" rx="12" fill="#f6f8fa" stroke="#8c959f" stroke-width="2"/>
+        <text x="26" y="44" font-size="20" font-weight="700" fill="#1f2328">本家</text>
+        <text x="26" y="70" font-size="18" fill="#1f2328">みんなで使っている</text>
+        <text x="26" y="92" font-size="18" fill="#1f2328">元の design-tuner</text>
+
+        <line x1="40" y1="106" x2="40" y2="176" stroke="#57606a" stroke-width="3" marker-end="url(#ag)"/>
+        <text x="56" y="136" font-size="18" fill="#1f2328">「パネルの更新」で</text>
+        <text x="56" y="160" font-size="18" fill="#1f2328">新しい直しが届く</text>
+
+        <rect x="10" y="180" width="290" height="92" rx="12" fill="#ddf4ff" stroke="#1f6feb" stroke-width="2"/>
+        <text x="26" y="214" font-size="20" font-weight="700" fill="#1f2328">自分の写し</text>
+        <text x="26" y="240" font-size="18" fill="#1f2328">自分専用のコピー</text>
+        <text x="26" y="262" font-size="18" fill="#1f2328">（自分の GitHub）</text>
+
+        <line x1="40" y1="276" x2="40" y2="346" stroke="#1f6feb" stroke-width="3" marker-end="url(#ah)"/>
+        <text x="56" y="306" font-size="18" fill="#1f2328">「パネルに反映する」</text>
+        <text x="56" y="330" font-size="18" fill="#1f2328">で入れ替わる</text>
+
+        <rect x="10" y="350" width="290" height="92" rx="12" fill="#fff" stroke="#1f6feb" stroke-width="2"/>
+        <text x="26" y="384" font-size="20" font-weight="700" fill="#1f2328">自分のサイトのパネル</text>
+        <text x="26" y="410" font-size="18" fill="#1f2328">ここで調整して、</text>
+        <text x="26" y="432" font-size="18" fill="#1f2328">試して使う</text>
+
+        <path d="M300 226 H336 V56 H304" fill="none" stroke="#1f6feb" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+        <text transform="translate(362 141) rotate(-90)" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">取り込み依頼</text>
+      </svg>
+      <figcaption>実線の矢印は、本家の直しが自分のパネルに届く道すじです。点線の矢印は、自分の直しを本家に入れてもらう「取り込み依頼」です。</figcaption>
+    </figure>
+    <ul>
+      <li>本家と、ほかの人の写しは、自分の写しとは別のものです。自分の写しをいくら直しても、ほかの人の画面は変わりません。</li>
+      <li>本家に入るのは、取り込み依頼を本家の管理者が見て、取り込んだときだけです。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="need" class="alt">
+  <div class="wrap">
+    <h2>用意するもの</h2>
+    <ul>
+      <li><b>Claude Code</b>（デスクトップアプリ・ターミナル・VS Code のどれでも）</li>
+      <li><b>Node.js 18 以上</b>（追加のものは要りません）</li>
+      <li><b>GitHub のアカウント</b>（無料）と、このパソコンで GitHub にログインできていること。確認は、Claude Code に「GitHub にログインできているか確認して」と頼めば済みます。ログインが必要なときは、Claude Code が <code>gh auth login</code> という操作を案内します。<b>パスワードは AI に教えず、自分で入力してください。</b></li>
+    </ul>
+    <div class="box warn">
+      <p><b>注意：写しは、誰でも見られる状態で作られます。</b>お客様の情報や社外秘のことは、写しに書かないでください。</p>
+      <p>サイトの設定と記録（<code>design-tuner/data/</code>）は、自分のサイト側に置かれ、写しには入りません。</p>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <h2>はじめかた</h2>
+    <p>サイトの作業フォルダで Claude Code を開き、下の文を貼って送ります。あとは AI が進めます。数分かかります。</p>
+
+    <h3>(a) はじめて <span class="nw">design-tuner</span> を使う人</h3>
+    <div class="copybox">
+      <div class="bar"><span>Claude Code に貼る文</span><button type="button" class="copy" data-target="p-first">コピー</button></div>
+      <pre id="p-first">design-tuner を、自分用の写し（GitHub のフォーク）で使えるようにしてください。
+本家は https://github.com/chiba-prh/design-tuner です。手順は、本家の design-tuner/AI.md の「7. 自分用にカスタム」の「写しの作り方」と、「1. 導入」「2. 起動」に従ってください。
+
+1. gh auth status で GitHub にログインできているか確認する。ログインしていなければ、私に gh auth login を頼む（パスワードは扱わない）。
+2. 私の写しがすでにあれば、作り直さずそれを使う。無ければ作って、~/design-tuner-&lt;GitHubのユーザー名&gt; に clone し、本家を upstream として登録する。
+3. この作業フォルダに、写しの design-tuner/ をコピーして「1. 導入」を行う。
+4. design-tuner/data/config.json に、写しの場所を toolRepo として書く。
+5. CLAUDE.md と AGENTS.md の design-tuner の案内ブロックにある本体リポジトリの場所も、写しに合わせる。
+6. 「2. 起動」でパネルを開き、依頼の見張りも起動する。
+push と、本家への取り込み依頼は、私に確認してから行ってください。</pre>
+    </div>
+
+    <h3>(b) すでに <span class="nw">design-tuner</span> を使っているサイトを、写しに切り替える人</h3>
+    <div class="copybox">
+      <div class="bar"><span>Claude Code に貼る文</span><button type="button" class="copy" data-target="p-switch">コピー</button></div>
+      <pre id="p-switch">このサイトではすでに design-tuner を使っています。これを、自分用の写し（GitHub のフォーク）に切り替えてください。
+本家は https://github.com/chiba-prh/design-tuner です。手順は、本家の design-tuner/AI.md の「7. 自分用にカスタム」の「写しの作り方」と、「6. 更新」「2. 起動」に従ってください。
+
+1. gh auth status で GitHub にログインできているか確認する。ログインしていなければ、私に gh auth login を頼む（パスワードは扱わない）。
+2. 私の写しがすでにあれば、作り直さずそれを使う。無ければ作って、~/design-tuner-&lt;GitHubのユーザー名&gt; に clone し、本家を upstream として登録する。
+3. 今の design-tuner/data/（設定と記録）は消さずに、そのまま残す。data/ 以外のファイルだけを、写しの design-tuner/ のものに置き換える。
+4. design-tuner/data/config.json には toolRepo（写しの場所）を足すだけにして、ほかの設定は変えない。
+5. CLAUDE.md と AGENTS.md の design-tuner の案内ブロックにある本体リポジトリの場所も、写しに合わせる。
+6. パネルのサーバーと依頼の見張りを、起動し直す。
+push と、本家への取り込み依頼は、私に確認してから行ってください。</pre>
+    </div>
+
+    <h3>こうなれば成功です</h3>
+    <p>ブラウザでパネルを開き、「ツール改善」タブを押します。次の2つが出ていれば、写しに切り替わっています。</p>
+    <ul>
+      <li>「パネルの更新」</li>
+      <li>「本家（chiba-prh/<span class="nw">design-tuner</span>）への取り込み依頼」</li>
+    </ul>
+    <figure class="shot">
+      <img src="img/panel-pr.webp" width="680" height="919" loading="lazy" alt="パネルの「ツール改善」タブ。上に「パネルの更新」の欄があり、その下の欄に「GitHub に送る（push）」と「本家に取り込み依頼を出す」のボタンが並んでいる。">
+      <figcaption>「ツール改善」タブの例（実際のパネル）。「パネルの更新」と、本家への取り込み依頼の欄が出ています。</figcaption>
+    </figure>
+    <p>次回からは、Claude Code に「編集モード起動して」と言えば開けます。</p>
+  </div>
+</section>
+
+<section id="daily" class="alt">
+  <div class="wrap">
+    <h2>ふだんの使い方</h2>
+    <p>やりたいことごとに、押す所と言うことをまとめました。どれも、パネルの「ツール改善」タブです。</p>
+    <table class="say">
+      <thead><tr><th>やりたいこと</th><th>押す所・言うこと</th></tr></thead>
+      <tbody>
+        <tr><td>パネルを変えてほしい</td><td>「ツール改善」タブの入力欄に、してほしいことを書いて「ツールの改善を送る」を押します。AI が自分の写しで直して、このサイトのパネルにも入れます。</td></tr>
+        <tr><td>直したものを、自分の GitHub に残したい</td><td>「GitHub に送る（push）」を押します。AI が直している途中のときは押せません。</td></tr>
+        <tr><td>本家の新しい直しを、自分のパネルに入れたい</td><td>「パネルの更新」の欄に「本家に新しい直しが N件あります。」と出たら、「パネルに反映する」を押します。出ないときは「確認し直す」を押します。</td></tr>
+        <tr><td>自分の直しを、みんなにも使ってほしい</td><td>次の節「直しをみんなに広げる」へ進みます。</td></tr>
+      </tbody>
+    </table>
+    <figure class="shot">
+      <img src="img/panel-send.webp" width="680" height="569" loading="lazy" alt="「ツール改善」タブの入力欄に「フォントの一覧に、よく使う明朝体を足してほしい」と書いた例。下に「ツールの改善を送る」のボタンがある。">
+      <figcaption>入力欄に書いて「ツールの改善を送る」を押します（例文を入れた状態）。</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/panel-update.webp" width="680" height="824" loading="lazy" alt="「パネルの更新」の欄に「本家に新しい直しが 3件あります。」と出て、下に「パネルに反映する」のボタンがある。">
+      <figcaption>本家に新しい直しがあると、「パネルの更新」の欄にこう出ます。</figcaption>
+    </figure>
+    <p>「ツール改善」のタブに赤い数字の印が付いているときは、本家に新しい直しがあります。</p>
+  </div>
+</section>
+
+<section id="share">
+  <div class="wrap">
+    <h2>直しをみんなに広げる</h2>
+    <p>自分の写しで直したものが、ほかの人にも役に立つときは、本家に取り込んでもらえます。流れは4つです。</p>
+    <ol class="steps">
+      <li>
+        <h3>依頼用の作業場所を作ってもらう</h3>
+        <p>Claude Code に「本家への依頼用のブランチを作って」と頼み、入れたい直しを伝えます。AI が本家の最新から作業用の場所（ブランチ）を作り、入れたい直しだけを載せます。自分のサイトだけの設定は含めません。</p>
+      </li>
+      <li>
+        <h3>「本家に取り込み依頼を出す」を押す</h3>
+        <p>「ツール改善」タブのボタンです。確認の画面が出るので、よければ進みます。自分の GitHub への送信も、ここで一緒に行われます。依頼を出したあとは、同じ場所に「取り込み依頼 #番号（状態：受付中）」と出ます。</p>
+      </li>
+      <li>
+        <h3>本家の管理者が中身を見て、取り込む</h3>
+        <p>取り込まれると、状態が「取り込み済み」に変わります。見送られたときは「閉じられた」と出ます。</p>
+      </li>
+      <li>
+        <h3>ほかの人は「パネルに反映する」を押す</h3>
+        <p>ほかの人は、自分のパネルの「パネルの更新」から「パネルに反映する」を押すと、直しが届きます。</p>
+      </li>
+    </ol>
+    <div class="box warn">
+      <p><b>取り込まれただけでは、パネルは自動では変わりません。</b></p>
+      <p>本家に入ったあと、それぞれが自分のパネルで「パネルに反映する」を押して、はじめて画面に届きます。自分が出した直しも同じです。</p>
+    </div>
+    <figure class="shot">
+      <img src="img/panel-pr.webp" width="680" height="919" loading="lazy" alt="「ツール改善」タブの下のほうに、「本家（chiba-prh/design-tuner）への取り込み依頼」の欄があり、「本家に取り込み依頼を出す」のボタンがある。">
+      <figcaption>作業用のブランチに直しが1件ある状態です。「本家に取り込み依頼を出す」が押せます。</figcaption>
+    </figure>
+    <h3>向いている直し・向かない直し</h3>
+    <ul>
+      <li><b>向いている：</b>パネルの不具合の修正、だれにとっても使いやすくなる改善。</li>
+      <li><b>向かない：</b>自分のサイトだけの設定や、自分の好みだけの変更。これらは写しの中か、サイトの <code>design-tuner/data/</code> に置いたままにします。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="trouble" class="alt">
+  <div class="wrap">
+    <h2>困ったとき</h2>
+    <details>
+      <summary>取り込まれたのに、画面が変わらない</summary>
+      <div class="in">
+        <p>本家に取り込まれただけでは、自分のパネルは変わりません。自分のパネルで反映する操作が要ります。</p>
+        <ol>
+          <li>「ツール改善」タブを開き、「パネルの更新」の「確認し直す」を押します。</li>
+          <li>「本家に新しい直しが N件あります。」と出たら、「パネルに反映する」を押します。</li>
+          <li>反映が終わると、パネルが自動で入れ替わります。変わらないときは、ブラウザを再読み込みします。</li>
+        </ol>
+        <p>押せない・止まるときは、次のとおりです。「AI が直している途中です。終わってから反映できます。」と出たときは、AI の作業が終わるのを待ちます。「先に保存してください」と出たときは、保存していない調整を保存してから押します。</p>
+      </div>
+    </details>
+    <details>
+      <summary>「本家に取り込み依頼を出す」が押せない</summary>
+      <div class="in">
+        <p>次のどちらかです。</p>
+        <ul>
+          <li>作業用のブランチではない：ボタンの横に「作業用のブランチで直したものだけ出せます」と出ます。Claude Code に「本家への依頼用のブランチを作って」と頼みます。</li>
+          <li>AI が直している途中：直しがまだ確定していません。AI の作業が終わってから押します。</li>
+        </ul>
+        <p>「本家と違う直しがありません」と出たときは、本家に入れる直しがまだ載っていません。Claude Code に、入れたい直しを載せるよう頼みます。</p>
+      </div>
+    </details>
+    <details>
+      <summary>「自動では取り込めませんでした」と出た</summary>
+      <div class="in">
+        <p>同じ場所を、本家と自分の両方が直していたときに出ます。<b>何も変わっていないので、安心してください。</b>自分の直しは消えていません。</p>
+        <p>Claude Code に「本家の更新を取り込んで」と頼みます。どちらの直しを残すかを、AI が聞いてきます。</p>
+      </div>
+    </details>
+    <details>
+      <summary>送った依頼が動かない</summary>
+      <div class="in">
+        <p>Claude Code に「<span class="nw">design-tuner</span> の依頼を処理して」と伝えます。パネルの下に「AI 未接続」と出ているときは、依頼を見張る仕組みが止まっています。「編集モード起動して」と頼むと、見張りも起動します。</p>
+      </div>
+    </details>
+    <details>
+      <summary>前の状態に戻したい</summary>
+      <div class="in">
+        <p>Claude Code に頼んでください。「パネルに反映する」で入れ替える前のファイルは、サイトの <code>design-tuner/data/backup/</code> の中に、日時の付いたフォルダ（<code>tool_日時</code>）で残っています。AI がそこから戻します。</p>
+      </div>
+    </details>
+    <details>
+      <summary>本家の版に戻したい</summary>
+      <div class="in">
+        <p>Claude Code に「<span class="nw">design-tuner</span> の toolRepo の設定を外して、本家の最新にして」と頼みます。写しを使う設定（<code>design-tuner/data/config.json</code> の <code>toolRepo</code>）を外して、本家の版に入れ替えます。自分の GitHub にある写しは、そのまま残ります。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="for-ai">
+  <div class="wrap">
+    <h2>AI（Claude Code）向けの手順</h2>
+    <p>このページの URL を渡されて「これ使って」と頼まれた AI は、次の順に進めてください。詳しい手順は、本家の <code>design-tuner/AI.md</code> が正です（<a href="https://github.com/chiba-prh/design-tuner">github.com/chiba-prh/<span class="nw">design-tuner</span></a>）。</p>
+    <ol class="ai-steps">
+      <li><code>gh auth status</code> で、GitHub にログインできているか確かめる。未ログインなら、人に <code>gh auth login</code> を頼む。パスワードや認証コードは扱わない。</li>
+      <li>人がすでに自分の写し（<code>gh repo list</code> などで確認）や <code>~/design-tuner-&lt;ユーザー名&gt;</code> を持っていれば、作り直さずに、それを使う。</li>
+      <li>無ければ、<code>gh repo fork chiba-prh/design-tuner --clone=false</code> で写しを作る。</li>
+      <li>写しを <code>~/design-tuner-&lt;GitHubのユーザー名&gt;</code> に clone する（本家の clone <code>~/design-tuner-src</code> とは分ける）。</li>
+      <li>その clone で <code>git remote add upstream https://github.com/chiba-prh/design-tuner.git</code> を実行する。</li>
+      <li>写しの <code>design-tuner/</code> を、サイトの作業フォルダにコピーする。すでに <code>design-tuner/</code> があれば、<code>design-tuner/data/</code> は残して、ほかを置き換える。</li>
+      <li>はじめてのサイトなら、AI.md「1. 導入」を行う（トークンファイル・個別調整ファイル・設定ファイル・案内ブロックの追記・公開対象から外す）。</li>
+      <li><code>design-tuner/data/config.json</code> に <code>"toolRepo": "写しの clone の場所"</code> を足す。ほかの設定は変えない。</li>
+      <li><code>CLAUDE.md</code> と <code>AGENTS.md</code> の案内ブロック（<code>design-tuner:start</code> 〜 <code>design-tuner:end</code>）の中にある、本体リポジトリの場所（<code>~/design-tuner-src</code>）を、写しの場所に合わせる。</li>
+      <li>AI.md「2. 起動」で、サーバーと依頼の見張り（<code>req.mjs watch</code>）を起動する。切り替えのときは、動いているサーバーと見張りを起動し直す（自分で起動したものだけを止める）。</li>
+      <li>人に、できたことと開く URL を短く報告する。<b>push と、本家への取り込み依頼は、人の了承を得てから行う。</b></li>
+    </ol>
+    <p>必要なもの：Node.js 18 以上、<code>gh</code>、<code>git</code>。写しの場所は、どの作業でも AI.md「4-2. ツール改善」「6. 更新」「7. 自分用にカスタム」と同じ <code>toolRepo</code> を使います。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>本家のガイド：<a href="https://chiba-prh.github.io/design-tuner-guide/">chiba-prh.github.io/<span class="nw">design-tuner</span>-guide</a></p>
+    <p>本家のリポジトリ：<a href="https://github.com/chiba-prh/design-tuner">github.com/chiba-prh/<span class="nw">design-tuner</span></a></p>
+  </div>
+</footer>
+
+<a class="totop" href="#top">TOPへ戻る</a>
+<div class="sr" role="status" aria-live="polite" id="live"></div>
+
+<script>
+(function(){
+  var live=document.getElementById('live');
+  function fallback(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  document.querySelectorAll('button.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=document.getElementById(btn.dataset.target).textContent;
+      var done=function(ok){
+        var old='コピー';
+        btn.textContent=ok?'コピーしました':'コピーできませんでした。枠の文を選んでコピーしてください';
+        if(ok){btn.classList.add('done');}
+        live.textContent=ok?'コピーしました':'コピーできませんでした';
+        setTimeout(function(){btn.textContent=old;btn.classList.remove('done');live.textContent='';},2200);
+      };
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});
+      }else{done(fallback(text));}
+    });
+  });
+})();
+</script>
+</body>
+</html>

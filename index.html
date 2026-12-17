@@ -88,6 +88,7 @@
 
   a.totop{position:fixed;right:14px;bottom:14px;z-index:20;background:var(--blue);color:#fff;text-decoration:none;font-size:15px;font-weight:700;line-height:1.4;padding:11px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
   a.totop:hover{background:#1a5fcf}
+  .fabs a.totop{position:static}
   .nw{white-space:nowrap}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -103,7 +104,93 @@
   nav.toc .wrap{scrollbar-width:none}
   nav.toc .wrap::-webkit-scrollbar{display:none}
   @media (min-width:641px){nav.toc .wrap{flex-wrap:wrap;overflow:visible}}
+
+  /* 検索・ヘルプ・動画・ショートカット */
+  .search{margin:22px 0 0}
+  .search label{display:block;font-weight:700;margin:0 0 6px}
+  .search input[type=search]{width:100%;font:inherit;font-size:18px;line-height:1.5;padding:14px 16px;border:2px solid var(--blue);border-radius:12px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+  .search input[type=search]::placeholder{color:#6e7781;font-size:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+  .chips button{font:inherit;font-size:15px;line-height:1.4;padding:8px 14px;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:999px;color:var(--ink);cursor:pointer}
+  .chips button:hover{border-color:var(--blue);color:var(--blue)}
+  .chips .lab{font-size:15px;color:var(--sub);align-self:center}
+  .results{margin:16px 0 0}
+  .res{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 10px;scroll-margin:70px}
+  .res.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+  .res-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+  .res .tag{font-size:15px;line-height:1.4;background:var(--blue-soft);border-radius:999px;padding:1px 10px;color:#0b4a8f}
+  .res h4{margin:0;font-size:17px;line-height:1.6;flex:1 1 12em}
+  .res ol,.res ul{margin:8px 0 0;padding-left:1.4em}
+  .res li{margin:0 0 3px}
+  .res p.one{margin:6px 0 0;color:var(--sub)}
+  .res-act{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  .res-act button{font:inherit;font-size:15px;line-height:1.4;padding:8px 14px;min-height:44px;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;cursor:pointer;font-weight:700}
+  .res-act button:hover{background:var(--blue-soft)}
+  .res-none{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:14px 16px}
+  .res-count{font-size:15px;color:var(--sub);margin:0 0 8px}
+  mark{background:#ffe58a;color:inherit;border-radius:3px;padding:0 1px}
+  kbd{display:inline-block;font:700 15px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid #b1bac4;border-bottom-width:3px;border-radius:6px;padding:1px 8px;margin:1px 2px;color:var(--ink);white-space:nowrap}
+  [data-search],.video-item,details.ph{scroll-margin-top:110px}
+  .flash{animation:flash 2.6s ease-out}
+  @keyframes flash{0%,60%{background:#ffe58a;box-shadow:0 0 0 6px #ffe58a}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+  dialog#help{width:min(720px,calc(100vw - 16px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.35);color:var(--ink);background:#fff}
+  dialog#help::backdrop{background:rgba(31,35,40,.55)}
+  .help-in{display:flex;flex-direction:column;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
+  .help-top{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 8px}
+  .help-top h2{font-size:20px;margin:0;flex:1}
+  .help-x{font:inherit;font-size:28px;line-height:1;width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;color:var(--ink);flex:none}
+  .help-x:hover{background:var(--bg)}
+  .help-q{padding:0 16px 10px}
+  .help-q input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--blue);border-radius:10px;-webkit-appearance:none;appearance:none}
+  .help-body{overflow:auto;padding:4px 16px 16px;background:var(--bg);flex:1;min-height:200px}
+  .help-body .res-count{padding-top:10px}
+  .help-keys{font-size:15px;color:var(--sub);padding:8px 16px 12px;border-top:1px solid var(--line)}
+  .fabs{position:fixed;right:14px;bottom:14px;z-index:20;display:flex;gap:8px}
+  .fabs a,.fabs button{font:inherit;font-size:15px;font-weight:700;line-height:1.4;color:#fff;background:var(--blue);text-decoration:none;padding:11px 16px;min-height:44px;border:0;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2);cursor:pointer;display:inline-flex;align-items:center}
+  .fabs a{background:#1f2328}
+  .fabs button:hover{background:#1a5fcf}
+  .fabs a:hover{background:#000}
+  .video-item{margin:0 0 34px}
+  .video-item h3{margin:0 0 8px}
+  .video-item video{display:block;width:100%;height:auto;aspect-ratio:1280/900;background:#111;border-radius:12px}
+  .vsteps{margin:10px 0 0;padding-left:1.6em}
+  .vnote{font-size:15px;color:var(--sub);margin:0 0 20px}
+  table.keys{width:100%;border-collapse:collapse;margin:0 0 20px}
+  table.keys th,table.keys td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top;background:#fff;line-height:1.7}
+  table.keys th{background:var(--bg);white-space:nowrap}
+  table.keys td.k{white-space:normal}
+  table.keys small{display:block;font-weight:400;color:var(--sub);font-size:15px;line-height:1.6}
+  table.say2{width:100%;border-collapse:collapse;margin:0 0 20px}
+  table.say2 td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;background:#fff;line-height:1.7}
+  table.say2 td.p{min-width:14em}
+  table.say2 button.copy{padding:6px 12px;min-height:44px;margin-top:6px}
+  .phrase{font-weight:700;display:block}
+  details.ph{background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 10px}
+  .phhelp h3{margin-top:22px}
+  @media (max-width:640px){
+    .video-item video{border-radius:0}
+    .video-item{margin-left:-20px;margin-right:-20px}
+    .video-item h3,.video-item .vsteps{margin-left:20px;margin-right:20px}
+    .video-item .vsteps{padding-left:1.4em}
+    table.keys,table.keys tbody,table.keys tr,table.keys td{display:block;width:100%}
+    table.keys thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+    table.keys tr{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;background:#fff;overflow:hidden}
+    table.keys td{border:0;border-bottom:1px solid var(--line);padding:8px 12px}
+    table.keys td:last-child{border-bottom:0}
+    table.keys td[data-l]::before{content:attr(data-l)"：";font-weight:700;display:inline-block;margin-right:4px}
+    table.keys td.op{background:var(--bg);font-weight:700}
+    table.keys td.op::before{content:none}
+    table.say2,table.say2 tbody,table.say2 tr,table.say2 td{display:block;width:100%}
+    table.say2 tr{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;overflow:hidden}
+    table.say2 td{border:0;border-bottom:1px solid var(--line)}
+    table.say2 td:last-child{border-bottom:0}
+    .fabs{right:10px;bottom:10px;gap:6px}
+    .fabs a,.fabs button{padding:10px 14px}
+  }
+  @media (prefers-reduced-motion:reduce){.flash{animation:none;background:#ffe58a;box-shadow:0 0 0 6px #ffe58a}}
 </style>
+<script src="help-data.js" defer></script>
+<script src="app.js" defer></script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -129,6 +216,13 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
     <h1>自分用の <span class="nw">design-tuner</span> を持つ</h1>
     <p><span class="nw">design-tuner</span> は、ブラウザの上で文字・色・余白を直接直せる調整パネルです（AI は Claude Code）。このページは、パネルの「自分専用のコピー」を持って使うための、社内向けの案内です。</p>
     <p><b>写しを持つと、本家やほかの人の画面に影響を出さずに、パネルを自分好みに変えられます。</b></p>
+    <div class="search" style="margin:20px 0 24px" role="search">
+      <label for="q-hero">知りたいことを探す</label>
+      <input id="q-hero" type="search" placeholder="やりたいこと・困っていることを入力（例：余白、戻す、反映されない）" autocomplete="off" enterkeyhint="search">
+      <div class="chips" id="chips-hero" aria-label="よく調べる言葉"><span class="lab">よく調べる言葉：</span></div>
+      <div class="results" id="res-hero" aria-live="polite"></div>
+      <p class="vnote" style="margin:10px 0 0">どの画面でも、右下の「ヘルプ」か <kbd>/</kbd> キーで同じ検索が開きます。</p>
+    </div>
     <div class="words">
       <dl>
         <dt>本家</dt><dd>みんなで使っている、元の <span class="nw">design-tuner</span> のことです。</dd>
@@ -140,7 +234,7 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
 </header>
 
 <nav class="toc" aria-label="目次"><div class="wrap">
-  <a href="#which">どっち？</a><a href="#how">しくみ</a><a href="#need">用意するもの</a><a href="#start">はじめかた</a><a href="#daily">ふだんの使い方</a><a href="#share">みんなに広げる</a><a href="#trouble">困ったとき</a><a href="#for-ai">AI 向け</a>
+  <a href="#which">どっち？</a><a href="#how">しくみ</a><a href="#need">用意するもの</a><a href="#start">はじめかた</a><a href="#video">動画で見る</a><a href="#daily">ふだんの使い方</a><a href="#share">みんなに広げる</a><a href="#keys">ショートカット</a><a href="#say">言い方</a><a href="#trouble">困ったとき</a><a href="#panel-help">全ヘルプ</a><a href="#for-ai">AI 向け</a>
 </div></nav>
 
 <section id="which" class="alt">
@@ -274,32 +368,67 @@ push と、本家への取り込み依頼は、私に確認してから行って
   </div>
 </section>
 
-<section id="daily" class="alt">
+<section id="video" class="alt">
+  <div class="wrap">
+    <h2>動画で見る</h2>
+    <p>パネルの基本の使い方を、実際の画面で見られます。画面に入ると自動で動き、外れると止まります。音声はありません。動画は練習用のサイトで撮影しています。</p>
+    <p class="vnote">写しを使う人向けの動画は、「ふだんの使い方」（要望を送る・パネルの更新）と「直しをみんなに広げる」（取り込み依頼）にあります。</p>
+    <div class="video-item" id="v-a" data-vid="a-basic">
+      <h3>基本：文字の大きさを変えて保存する</h3>
+      <video controls muted loop playsinline preload="none" poster="video/a-basic.webp" width="1280" height="900" aria-label="選択モードで見出しを選び、文字サイズを大きくして保存する操作の動画"><source src="video/a-basic.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。下の手順をご覧ください。</video>
+      <ol class="vsteps"><li>「選択モード」を押します。</li><li>直したい見出しをクリックします。</li><li>「文字サイズ」の欄を押して、↑ キーで大きくします（Shift を押しながらで 10 ずつ）。</li><li>お名前を入れて、「保存（ファイルに書き込む）」を押します。</li></ol>
+    </div><div class="video-item" id="v-b" data-vid="b-text">
+      <h3>文章をその場で書き換える</h3>
+      <video controls muted loop playsinline preload="none" poster="video/b-text.webp" width="1280" height="900" aria-label="ボタンの文字をダブルクリックして書き換え、確定する操作の動画"><source src="video/b-text.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。下の手順をご覧ください。</video>
+      <ol class="vsteps"><li>「選択モード」を押します。</li><li>書き換えたい文字をダブルクリックします。緑の点線の中で、そのまま書き換えます。</li><li>⌘Enter（Windows は Ctrl+Enter）を押すか、枠の外をクリックして確定します。</li></ol>
+    </div><div class="video-item" id="v-c" data-vid="c-ask">
+      <h3>AI に頼む</h3>
+      <video controls muted loop playsinline preload="none" poster="video/c-ask.webp" width="1280" height="900" aria-label="要素を選んで依頼を書き、AI に送って依頼の一覧に並ぶまでの動画"><source src="video/c-ask.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。下の手順をご覧ください。</video>
+      <ol class="vsteps"><li>「選択モード」で、直したい所をクリックします。</li><li>依頼欄に【…】の印が入るので、続けて頼みたいことを書きます。</li><li>「AI に送る」を押します。</li><li>「AIへの依頼」タブに、送った依頼が「未対応」で並びます（見張りの AI がいれば、受付済み・修正中に変わります）。</li></ol>
+    </div><div class="video-item" id="v-d" data-vid="d-range">
+      <h3>範囲を囲んでまとめて選ぶ</h3>
+      <video controls muted loop playsinline preload="none" poster="video/d-range.webp" width="1280" height="900" aria-label="範囲選択で複数の要素を囲み、まとめて動かす操作の動画"><source src="video/d-range.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。下の手順をご覧ください。</video>
+      <ol class="vsteps"><li>「範囲選択」を押します。</li><li>ページ上をドラッグして、四角で囲みます。</li><li>当たった文字と画像が、まとめて選ばれます。</li><li>← → ↑ ↓ で、まとめて動かせます（Shift を押しながらで 10 ずつ）。</li></ol>
+    </div><div class="video-item" id="v-e" data-vid="e-layers">
+      <h3>階層から選ぶ</h3>
+      <video controls muted loop playsinline preload="none" poster="video/e-layers.webp" width="1280" height="900" aria-label="階層の一覧で行にカーソルを合わせ、該当箇所がオレンジで示されてから選ぶ操作の動画"><source src="video/e-layers.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。下の手順をご覧ください。</video>
+      <ol class="vsteps"><li>パネル上の「階層」を押します。</li><li>一覧の行にカーソルを合わせると、その行とページの該当箇所が同じオレンジで示されます。</li><li>行をクリックすると、その要素が選ばれます。</li></ol>
+    </div><div class="video-item" id="v-f" data-vid="f-help">
+      <h3>パネルのヘルプで調べる</h3>
+      <video controls muted loop playsinline preload="none" poster="video/f-help.webp" width="1280" height="900" aria-label="パネルの「？」を押して、言葉でヘルプを検索する操作の動画"><source src="video/f-help.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。下の手順をご覧ください。</video>
+      <ol class="vsteps"><li>パネルの「？」を押します（<kbd>?</kbd> キーか <kbd>F1</kbd> でも開きます）。</li><li>知りたい言葉を入れます。ひらがな（例：よはく）でも探せます。</li><li>当たった項目の手順が、その場で読めます。</li></ol>
+    </div>
+  </div>
+</section>
+
+<section id="daily">
   <div class="wrap">
     <h2>ふだんの使い方</h2>
     <p>やりたいことごとに、押す所と言うことをまとめました。どれも、パネルの「ツール改善」タブです。</p>
     <table class="say">
       <thead><tr><th>やりたいこと</th><th>押す所・言うこと</th></tr></thead>
       <tbody>
-        <tr><td>パネルを変えてほしい</td><td>「ツール改善」タブの入力欄に、してほしいことを書いて「ツールの改善を送る」を押します。AI が自分の写しで直して、このサイトのパネルにも入れます。</td></tr>
-        <tr><td>直したものを、自分の GitHub に残したい</td><td>「GitHub に送る（push）」を押します。AI が直している途中のときは押せません。</td></tr>
-        <tr><td>本家の新しい直しを、自分のパネルに入れたい</td><td>「パネルの更新」の欄に「本家に新しい直しが N件あります。」と出たら、「パネルに反映する」を押します。出ないときは「確認し直す」を押します。</td></tr>
-        <tr><td>自分の直しを、みんなにも使ってほしい</td><td>次の節「直しをみんなに広げる」へ進みます。</td></tr>
+        <tr data-search data-cat="ふだんの使い方" data-syn="要望 ツール改善 送る"><td>パネルを変えてほしい</td><td>「ツール改善」タブの入力欄に、してほしいことを書いて「ツールの改善を送る」を押します。AI が自分の写しで直して、このサイトのパネルにも入れます。</td></tr>
+        <tr data-search data-cat="ふだんの使い方" data-syn="push 保存 GitHub"><td>直したものを、自分の GitHub に残したい</td><td>「GitHub に送る（push）」を押します。AI が直している途中のときは押せません。</td></tr>
+        <tr data-search data-cat="ふだんの使い方" data-syn="更新 最新 反映 パネルの更新"><td>本家の新しい直しを、自分のパネルに入れたい</td><td>「パネルの更新」の欄に「本家に新しい直しが N件あります。」と出たら、「パネルに反映する」を押します。出ないときは「確認し直す」を押します。</td></tr>
+        <tr data-search data-cat="ふだんの使い方" data-syn="取り込み依頼 みんなに 広げる"><td>自分の直しを、みんなにも使ってほしい</td><td>次の節「直しをみんなに広げる」へ進みます。</td></tr>
       </tbody>
     </table>
-    <figure class="shot">
-      <img src="img/panel-send.webp" width="680" height="569" loading="lazy" alt="「ツール改善」タブの入力欄に「フォントの一覧に、よく使う明朝体を足してほしい」と書いた例。下に「ツールの改善を送る」のボタンがある。">
-      <figcaption>入力欄に書いて「ツールの改善を送る」を押します（例文を入れた状態）。</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="img/panel-update.webp" width="680" height="824" loading="lazy" alt="「パネルの更新」の欄に「本家に新しい直しが 3件あります。」と出て、下に「パネルに反映する」のボタンがある。">
-      <figcaption>本家に新しい直しがあると、「パネルの更新」の欄にこう出ます。</figcaption>
-    </figure>
+    <div class="video-item" id="v-g" data-vid="g-tool">
+      <h3>パネルへの要望を送る（写し）</h3>
+      <video controls muted loop playsinline preload="none" poster="video/g-tool.webp" width="1280" height="900" aria-label="ツール改善タブで要望を書き、ツールの改善を送るボタンを押す操作の動画"><source src="video/g-tool.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。下の手順をご覧ください。</video>
+      <ol class="vsteps"><li>「ツール改善」タブを開きます。</li><li>入力欄に、パネルにしてほしいことを書きます。</li><li>「ツールの改善を送る」を押します。</li><li>送った依頼が、下の一覧に出ます。</li></ol>
+    </div>
+    <div class="video-item" id="v-h" data-vid="h-update">
+      <h3>本家の新しい直しを入れる（写し）</h3>
+      <video controls muted loop playsinline preload="none" poster="video/h-update.webp" width="1280" height="900" aria-label="パネルの更新に新しい直しが出て、パネルに反映するを押すと最新になる操作の動画"><source src="video/h-update.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。下の手順をご覧ください。</video>
+      <ol class="vsteps"><li>「ツール改善」タブを開きます。</li><li>「パネルの更新」に、本家に新しい直しがあると出ます。</li><li>「パネルに反映する」を押します。</li><li>反映が終わると、「このパネルは最新です。」と出ます。</li></ol>
+    </div>
     <p>「ツール改善」のタブに赤い数字の印が付いているときは、本家に新しい直しがあります。</p>
   </div>
 </section>
 
-<section id="share">
+<section id="share" class="alt">
   <div class="wrap">
     <h2>直しをみんなに広げる</h2>
     <p>自分の写しで直したものが、ほかの人にも役に立つときは、本家に取り込んでもらえます。流れは4つです。</p>
@@ -322,6 +451,11 @@ push と、本家への取り込み依頼は、私に確認してから行って
         <p>ほかの人は、自分のパネルの「パネルの更新」から「パネルに反映する」を押すと、直しが届きます。</p>
       </li>
     </ol>
+    <div class="video-item" id="v-i" data-vid="i-pr">
+      <h3>本家に取り込み依頼を出す（写し）</h3>
+      <video controls muted loop playsinline preload="none" poster="video/i-pr.webp" width="1280" height="900" aria-label="本家に取り込み依頼を出すボタンを押し、取り込み依頼の番号と受付中の表示が出る動画"><source src="video/i-pr.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。下の手順をご覧ください。</video>
+      <ol class="vsteps"><li>「ツール改善」タブを開きます。</li><li>作業用のブランチに直しがあると、「本家に取り込み依頼を出す」が押せます。</li><li>確認の画面で OK を押します（この動画では、画面が写らないため字幕で示しています）。</li><li>「取り込み依頼 #番号（状態：受付中）」が出ます。</li></ol>
+    </div>
     <div class="box warn">
       <p><b>取り込まれただけでは、パネルは自動では変わりません。</b></p>
       <p>本家に入ったあと、それぞれが自分のパネルで「パネルに反映する」を押して、はじめて画面に届きます。自分が出した直しも同じです。</p>
@@ -334,10 +468,86 @@ push と、本家への取り込み依頼は、私に確認してから行って
   </div>
 </section>
 
-<section id="trouble" class="alt">
+<section id="keys" class="alt">
+  <div class="wrap">
+    <h2>ショートカット一覧</h2>
+    <p>Mac は <kbd>⌘</kbd>、Windows は <kbd>Ctrl</kbd> を使います。入力欄に文字を打っているときは、効かないキーがあります。</p>
+    <h3>選ぶ</h3>
+    <table class="keys"><thead><tr><th>やること</th><th>Mac</th><th>Windows</th></tr></thead><tbody>
+      <tr data-search data-cat="ショートカット（選ぶ）" data-syn="せんたく えらぶ クリック キー ショートカット" data-keys="V／V"><td class="op" data-l="やること">選択モードを入り切りする<small>入力欄に文字を打っているときは使えません。</small></td><td class="k" data-l="Mac"><kbd>V</kbd></td><td class="k" data-l="Windows"><kbd>V</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（選ぶ）" data-syn="せんたく キー ショートカット" data-keys="Option C／⌘ Shift C／Alt C／Ctrl Shift C"><td class="op" data-l="やること">選択モード（別のキー）</td><td class="k" data-l="Mac"><kbd>Option</kbd><kbd>C</kbd> ／ <kbd>⌘</kbd><kbd>Shift</kbd><kbd>C</kbd></td><td class="k" data-l="Windows"><kbd>Alt</kbd><kbd>C</kbd> ／ <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>C</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（選ぶ）" data-syn="範囲 四角 囲む キー ショートカット" data-keys="Q／Q"><td class="op" data-l="やること">範囲選択を入り切りする</td><td class="k" data-l="Mac"><kbd>Q</kbd></td><td class="k" data-l="Windows"><kbd>Q</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（選ぶ）" data-syn="解除 やめる キー ショートカット" data-keys="Esc／Esc"><td class="op" data-l="やること">選択を外す・選択モードを終える<small>1回目で選択を外し、何も選んでいないときの Esc で選択モードも終わります。</small></td><td class="k" data-l="Mac"><kbd>Esc</kbd></td><td class="k" data-l="Windows"><kbd>Esc</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（選ぶ）" data-syn="解除 キー ショートカット" data-keys="⌘ Shift A／Ctrl Shift A"><td class="op" data-l="やること">選択を解除する（別のキー）</td><td class="k" data-l="Mac"><kbd>⌘</kbd><kbd>Shift</kbd><kbd>A</kbd></td><td class="k" data-l="Windows"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>A</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（選ぶ）" data-syn="複数 まとめて キー ショートカット" data-keys="Shift ＋ クリック／Shift ＋ クリック"><td class="op" data-l="やること">複数の要素を選ぶ（足す・外す）</td><td class="k" data-l="Mac"><kbd>Shift</kbd> ＋ <kbd>クリック</kbd></td><td class="k" data-l="Windows"><kbd>Shift</kbd> ＋ <kbd>クリック</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（選ぶ）" data-syn="後ろ 奥 重なり 選べない キー ショートカット" data-keys="⌘ ＋ クリック／Ctrl ＋ クリック"><td class="op" data-l="やること">重なった奥の要素を選ぶ<small>押すたびに、1つ奥へ進みます。</small></td><td class="k" data-l="Mac"><kbd>⌘</kbd> ＋ <kbd>クリック</kbd></td><td class="k" data-l="Windows"><kbd>Ctrl</kbd> ＋ <kbd>クリック</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（選ぶ）" data-syn="グループ まとめる キー ショートカット" data-keys="⌘ G／Ctrl G"><td class="op" data-l="やること">複数をグループにする<small>複数を選んでいるとき。</small></td><td class="k" data-l="Mac"><kbd>⌘</kbd><kbd>G</kbd></td><td class="k" data-l="Windows"><kbd>Ctrl</kbd><kbd>G</kbd></td></tr>
+    </tbody></table>
+    <h3>動かす・変える</h3>
+    <table class="keys"><thead><tr><th>やること</th><th>Mac</th><th>Windows</th></tr></thead><tbody>
+      <tr data-search data-cat="ショートカット（動かす・変える）" data-syn="移動 位置 ずらす キー ショートカット" data-keys="← → ↑ ↓／← → ↑ ↓"><td class="op" data-l="やること">選んだ要素を動かす（1px ずつ）</td><td class="k" data-l="Mac"><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></td><td class="k" data-l="Windows"><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（動かす・変える）" data-syn="移動 キー ショートカット" data-keys="Shift ＋ ← → ↑ ↓／Shift ＋ ← → ↑ ↓"><td class="op" data-l="やること">大きく動かす（10px ずつ）</td><td class="k" data-l="Mac"><kbd>Shift</kbd> ＋ <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></td><td class="k" data-l="Windows"><kbd>Shift</kbd> ＋ <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（動かす・変える）" data-syn="数値 サイズ 余白 キー ショートカット" data-keys="↑ ↓（Shift で10倍）／↑ ↓（Shift で10倍）"><td class="op" data-l="やること">数値の欄を増やす・減らす<small>数値の欄にカーソルがあるとき。</small></td><td class="k" data-l="Mac"><kbd>↑</kbd><kbd>↓</kbd> （Shift で10倍）</td><td class="k" data-l="Windows"><kbd>↑</kbd><kbd>↓</kbd> （Shift で10倍）</td></tr>
+      <tr data-search data-cat="ショートカット（動かす・変える）" data-syn="反転 ひっくり返す キー ショートカット" data-keys="Shift H／Shift H"><td class="op" data-l="やること">左右に反転する<small>要素やグループを選んでいるとき。</small></td><td class="k" data-l="Mac"><kbd>Shift</kbd><kbd>H</kbd></td><td class="k" data-l="Windows"><kbd>Shift</kbd><kbd>H</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（動かす・変える）" data-syn="反転 ひっくり返す キー ショートカット" data-keys="Shift V／Shift V"><td class="op" data-l="やること">上下に反転する<small>要素やグループを選んでいるとき。</small></td><td class="k" data-l="Mac"><kbd>Shift</kbd><kbd>V</kbd></td><td class="k" data-l="Windows"><kbd>Shift</kbd><kbd>V</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（動かす・変える）" data-syn="前面 背面 重なり順 キー ショートカット" data-keys="⌘ ］／⌘ ［／Ctrl ］／Ctrl ［"><td class="op" data-l="やること">重なり順を1つ前・1つ後ろにする<small>要素タブで要素を選んでいるとき。</small></td><td class="k" data-l="Mac"><kbd>⌘</kbd><kbd>］</kbd> ／ <kbd>⌘</kbd><kbd>［</kbd></td><td class="k" data-l="Windows"><kbd>Ctrl</kbd><kbd>］</kbd> ／ <kbd>Ctrl</kbd><kbd>［</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（動かす・変える）" data-syn="前面 背面 重なり順 キー ショートカット" data-keys="⌘ Shift ］／⌘ Shift ［／Ctrl Shift ］／Ctrl Shift ［"><td class="op" data-l="やること">いちばん前・いちばん後ろにする</td><td class="k" data-l="Mac"><kbd>⌘</kbd><kbd>Shift</kbd><kbd>］</kbd> ／ <kbd>⌘</kbd><kbd>Shift</kbd><kbd>［</kbd></td><td class="k" data-l="Windows"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>］</kbd> ／ <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>［</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（動かす・変える）" data-syn="削除 消す キー ショートカット" data-keys="Delete または Backspace／Delete または Backspace"><td class="op" data-l="やること">要素を消す<small>HTML から消えます。⌘Z（Ctrl+Z）で戻せます。</small></td><td class="k" data-l="Mac"><kbd>Delete</kbd> または <kbd>Backspace</kbd></td><td class="k" data-l="Windows"><kbd>Delete</kbd> または <kbd>Backspace</kbd></td></tr>
+    </tbody></table>
+    <h3>文字</h3>
+    <table class="keys"><thead><tr><th>やること</th><th>Mac</th><th>Windows</th></tr></thead><tbody>
+      <tr data-search data-cat="ショートカット（文字）" data-syn="テキスト 追加 キー ショートカット" data-keys="T／T"><td class="op" data-l="やること">文字を新しく置くモード</td><td class="k" data-l="Mac"><kbd>T</kbd></td><td class="k" data-l="Windows"><kbd>T</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（文字）" data-syn="編集 文言 修正 キー ショートカット" data-keys="ダブルクリック／ダブルクリック"><td class="op" data-l="やること">文章を書き換える<small>範囲選択のあとは Enter でも始められます。</small></td><td class="k" data-l="Mac"><kbd>ダブルクリック</kbd></td><td class="k" data-l="Windows"><kbd>ダブルクリック</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（文字）" data-syn="改行 キー ショートカット" data-keys="Enter または Shift Enter／Enter または Shift Enter"><td class="op" data-l="やること">書き換え中に改行する</td><td class="k" data-l="Mac"><kbd>Enter</kbd> または <kbd>Shift</kbd><kbd>Enter</kbd></td><td class="k" data-l="Windows"><kbd>Enter</kbd> または <kbd>Shift</kbd><kbd>Enter</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（文字）" data-syn="確定 キー ショートカット" data-keys="⌘ Enter／Ctrl Enter"><td class="op" data-l="やること">書き換えを確定する<small>枠の外をクリックでも確定します。</small></td><td class="k" data-l="Mac"><kbd>⌘</kbd><kbd>Enter</kbd></td><td class="k" data-l="Windows"><kbd>Ctrl</kbd><kbd>Enter</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（文字）" data-syn="取り消し やめる キー ショートカット" data-keys="Esc／Esc"><td class="op" data-l="やること">書き換えを取り消す</td><td class="k" data-l="Mac"><kbd>Esc</kbd></td><td class="k" data-l="Windows"><kbd>Esc</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（文字）" data-syn="コピー キー ショートカット" data-keys="⌘ C／Ctrl C"><td class="op" data-l="やること">選んだ文字をコピーする<small>入力欄や、文字を選んでいるときは普通のコピーです。</small></td><td class="k" data-l="Mac"><kbd>⌘</kbd><kbd>C</kbd></td><td class="k" data-l="Windows"><kbd>Ctrl</kbd><kbd>C</kbd></td></tr>
+    </tbody></table>
+    <h3>保存・戻す</h3>
+    <table class="keys"><thead><tr><th>やること</th><th>Mac</th><th>Windows</th></tr></thead><tbody>
+      <tr data-search data-cat="ショートカット（保存・戻す）" data-syn="保存 セーブ キー ショートカット" data-keys="⌘ S／Enter／Ctrl S／Enter"><td class="op" data-l="やること">保存する<small>Enter は、動かした直後など、入力欄にいないときだけ保存します。</small></td><td class="k" data-l="Mac"><kbd>⌘</kbd><kbd>S</kbd> ／ <kbd>Enter</kbd></td><td class="k" data-l="Windows"><kbd>Ctrl</kbd><kbd>S</kbd> ／ <kbd>Enter</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（保存・戻す）" data-syn="戻す 取り消し アンドゥ キー ショートカット" data-keys="⌘ Z／Ctrl Z"><td class="op" data-l="やること">元に戻す</td><td class="k" data-l="Mac"><kbd>⌘</kbd><kbd>Z</kbd></td><td class="k" data-l="Windows"><kbd>Ctrl</kbd><kbd>Z</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（保存・戻す）" data-syn="やり直し リドゥ キー ショートカット" data-keys="⌘ Shift Z／Ctrl Shift Z または Ctrl Y"><td class="op" data-l="やること">やり直す</td><td class="k" data-l="Mac"><kbd>⌘</kbd><kbd>Shift</kbd><kbd>Z</kbd></td><td class="k" data-l="Windows"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Z</kbd> または <kbd>Ctrl</kbd><kbd>Y</kbd></td></tr>
+    </tbody></table>
+    <h3>表示</h3>
+    <table class="keys"><thead><tr><th>やること</th><th>Mac</th><th>Windows</th></tr></thead><tbody>
+      <tr data-search data-cat="ショートカット（表示）" data-syn="見た目 プレビュー キー ショートカット" data-keys="Shift W／Shift W"><td class="op" data-l="やること">見たまま表示を入り切りする</td><td class="k" data-l="Mac"><kbd>Shift</kbd><kbd>W</kbd></td><td class="k" data-l="Windows"><kbd>Shift</kbd><kbd>W</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（表示）" data-syn="スマホ iPad 端末 キー ショートカット" data-keys="Shift D／Shift D"><td class="op" data-l="やること">端末表示（スマホ・iPad の幅）を入り切りする</td><td class="k" data-l="Mac"><kbd>Shift</kbd><kbd>D</kbd></td><td class="k" data-l="Windows"><kbd>Shift</kbd><kbd>D</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（表示）" data-syn="ヘルプ 調べる 使い方 キー ショートカット" data-keys="? または F1／? または F1"><td class="op" data-l="やること">ヘルプを開く</td><td class="k" data-l="Mac"><kbd>?</kbd> または <kbd>F1</kbd></td><td class="k" data-l="Windows"><kbd>?</kbd> または <kbd>F1</kbd></td></tr>
+    </tbody></table>
+    <h3>AI に頼む</h3>
+    <table class="keys"><thead><tr><th>やること</th><th>Mac</th><th>Windows</th></tr></thead><tbody>
+      <tr data-search data-cat="ショートカット（AI に頼む）" data-syn="依頼 送信 AI キー ショートカット" data-keys="Enter を2回／Enter を2回"><td class="op" data-l="やること">依頼を送る<small>パネル下の依頼欄では、続けて2回押します。「AIへの依頼」タブの返信欄と「ツール改善」タブの入力欄は、1回で送ります。Shift Enter は改行です。</small></td><td class="k" data-l="Mac"><kbd>Enter</kbd> を2回</td><td class="k" data-l="Windows"><kbd>Enter</kbd> を2回</td></tr>
+      <tr data-search data-cat="ショートカット（AI に頼む）" data-syn="依頼 未保存 キー ショートカット" data-keys="⌘ Enter／Ctrl Enter"><td class="op" data-l="やること">選んだ要素に、保存前の調整を付けて送る<small>依頼欄が空なら「この位置・大きさで」と入ります。</small></td><td class="k" data-l="Mac"><kbd>⌘</kbd><kbd>Enter</kbd></td><td class="k" data-l="Windows"><kbd>Ctrl</kbd><kbd>Enter</kbd></td></tr>
+      <tr data-search data-cat="ショートカット（AI に頼む）" data-syn="画像 添付 スクリーンショット キー ショートカット" data-keys="⌘ V／Ctrl V"><td class="op" data-l="やること">参考画像を貼る<small>依頼欄で。ドラッグ＆ドロップでも付けられます。</small></td><td class="k" data-l="Mac"><kbd>⌘</kbd><kbd>V</kbd></td><td class="k" data-l="Windows"><kbd>Ctrl</kbd><kbd>V</kbd></td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section id="say">
+  <div class="wrap">
+    <h2>Claude Code への言い方</h2>
+    <p>パネルの外で、Claude Code に頼むときの言い方です。「コピー」を押して、そのまま貼れます。</p>
+    <table class="say2"><tbody>
+      <tr data-search data-cat="Claude Code への言い方" data-syn="起動 開く パネル 始める 言い方 頼む AI" data-phrase="編集モード起動して"><td class="p"><span class="phrase">編集モード起動して</span><button type="button" class="copy" data-text="編集モード起動して" aria-label="「編集モード起動して」をコピー">コピー</button></td><td data-l="起きること">サーバーと、依頼を見張る仕組みを起動して、開く URL を教えてくれます。</td></tr>
+      <tr data-search data-cat="Claude Code への言い方" data-syn="終了 止める 言い方 頼む AI" data-phrase="編集モード終わって"><td class="p"><span class="phrase">編集モード終わって</span><button type="button" class="copy" data-text="編集モード終わって" aria-label="「編集モード終わって」をコピー">コピー</button></td><td data-l="起きること">見張りとサーバーを止めます。</td></tr>
+      <tr data-search data-cat="Claude Code への言い方" data-syn="依頼 動かない 処理 未接続 言い方 頼む AI" data-phrase="design-tuner の依頼を処理して"><td class="p"><span class="phrase"><span class="nw">design-tuner</span> の依頼を処理して</span><button type="button" class="copy" data-text="design-tuner の依頼を処理して" aria-label="「design-tuner の依頼を処理して」をコピー">コピー</button></td><td data-l="起きること">パネルから送った依頼を、AI が順に処理します。「AI 未接続」と出ているときに。</td></tr>
+      <tr data-search data-cat="Claude Code への言い方" data-syn="最新にして GitHub から更新して 更新 最新 アップデート 言い方 頼む AI" data-phrase="design-tuner を更新して"><td class="p"><span class="phrase"><span class="nw">design-tuner</span> を最新にして</span><button type="button" class="copy" data-text="design-tuner を更新して" aria-label="「design-tuner を更新して」をコピー">コピー</button></td><td data-l="起きること">本家の新しい版に入れ替えます（パネルの「パネルに反映する」と同じ内容です）。</td></tr>
+      <tr data-search data-cat="Claude Code への言い方" data-syn="案内 更新 言い方 頼む AI" data-phrase="design-tuner の案内も最新にして"><td class="p"><span class="phrase"><span class="nw">design-tuner</span> の案内も最新にして</span><button type="button" class="copy" data-text="design-tuner の案内も最新にして" aria-label="「design-tuner の案内も最新にして」をコピー">コピー</button></td><td data-l="起きること">サイトの CLAUDE.md・AGENTS.md の案内ブロックを、新しい版に置き換えます。パネルに反映したあとに。</td></tr>
+      <tr data-search data-cat="Claude Code への言い方" data-syn="取り込み マージ ぶつかった 言い方 頼む AI" data-phrase="本家の更新を取り込んで"><td class="p"><span class="phrase">本家の更新を取り込んで</span><button type="button" class="copy" data-text="本家の更新を取り込んで" aria-label="「本家の更新を取り込んで」をコピー">コピー</button></td><td data-l="起きること">写しに、本家の新しい直しを取り込みます。「自動では取り込めませんでした」と出たときに。</td></tr>
+      <tr data-search data-cat="Claude Code への言い方" data-syn="ブランチ 取り込み依頼 プルリクエスト 言い方 頼む AI" data-phrase="本家への依頼用のブランチを作って"><td class="p"><span class="phrase">本家への依頼用のブランチを作って</span><button type="button" class="copy" data-text="本家への依頼用のブランチを作って" aria-label="「本家への依頼用のブランチを作って」をコピー">コピー</button></td><td data-l="起きること">本家の最新から作業用の場所を作り、入れたい直しだけを載せます。取り込み依頼を出す前に。</td></tr>
+      <tr data-search data-cat="Claude Code への言い方" data-syn="戻す main 消えた 入れ直し 言い方 頼む AI" data-phrase="写しを main に戻して、パネルも入れ直して"><td class="p"><span class="phrase">写しを main に戻して、パネルも入れ直して</span><button type="button" class="copy" data-text="写しを main に戻して、パネルも入れ直して" aria-label="「写しを main に戻して、パネルも入れ直して」をコピー">コピー</button></td><td data-l="起きること">取り込み依頼を出し終えたあと、写しをふだんの場所に戻し、パネルに配り直します。</td></tr>
+      <tr data-search data-cat="Claude Code への言い方" data-syn="統合 CSS 整理 tuner.css 言い方 頼む AI" data-phrase="調整を本体CSSに統合して"><td class="p"><span class="phrase">調整を本体CSSに統合して</span><button type="button" class="copy" data-text="調整を本体CSSに統合して" aria-label="「調整を本体CSSに統合して」をコピー">コピー</button></td><td data-l="起きること">パネルで保存した調整（個別調整ファイル）を、サイトの CSS に整理して移します。</td></tr>
+      <tr data-search data-cat="Claude Code への言い方" data-syn="フォント 追加 書体 言い方 頼む AI" data-phrase="このフォントを選べるようにして"><td class="p"><span class="phrase">このフォントを選べるようにして</span><button type="button" class="copy" data-text="このフォントを選べるようにして" aria-label="「このフォントを選べるようにして」をコピー">コピー</button></td><td data-l="起きること">そのサイトだけで使うフォントを足します（パネルの更新で消えません）。</td></tr>
+      <tr data-search data-cat="Claude Code への言い方" data-syn="写し フォーク カスタム 言い方 頼む AI" data-phrase="自分用にカスタムしたい"><td class="p"><span class="phrase">自分用にカスタムしたい</span><button type="button" class="copy" data-text="自分用にカスタムしたい" aria-label="「自分用にカスタムしたい」をコピー">コピー</button></td><td data-l="起きること">自分用の写し（フォーク）を作る手順を始めます。</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section id="trouble">
   <div class="wrap">
     <h2>困ったとき</h2>
-    <details>
+    <details data-search data-cat="困ったとき" data-syn="変わらない 反映されない 古いまま 更新 最新 マージ パネルに反映する">
       <summary>取り込まれたのに、画面が変わらない</summary>
       <div class="in">
         <p>本家に取り込まれただけでは、自分のパネルは変わりません。自分のパネルで反映する操作が要ります。</p>
@@ -349,13 +559,13 @@ push と、本家への取り込み依頼は、私に確認してから行って
         <p>押せない・止まるときは、次のとおりです。「AI が直している途中です。終わってから反映できます。」と出たときは、AI の作業が終わるのを待ちます。「先に保存してください」と出たときは、保存していない調整を保存してから押します。</p>
       </div>
     </details>
-    <details>
+    <details data-search data-cat="困ったとき" data-syn="消えた なくなった 戻す main ブランチ 入れ直し">
       <summary>自分で変えたところが、パネルから消えた</summary>
       <div class="in">
         <p>写しが、依頼用の作業場所のままになっていることがあります。直しは消えていません。Claude Code に「写しを main に戻して、パネルも入れ直して」と頼みます。</p>
       </div>
     </details>
-    <details>
+    <details data-search data-cat="困ったとき" data-syn="押せない ボタン 無効 グレー ブランチ プルリクエスト">
       <summary>「本家に取り込み依頼を出す」が押せない</summary>
       <div class="in">
         <p>次のどちらかです。</p>
@@ -366,31 +576,39 @@ push と、本家への取り込み依頼は、私に確認してから行って
         <p>「本家と違う直しがありません」と出たときは、本家に入れる直しがまだ載っていません。Claude Code に、入れたい直しを載せるよう頼みます。</p>
       </div>
     </details>
-    <details>
+    <details data-search data-cat="困ったとき" data-syn="エラー ぶつかった マージ 競合 取り込めない">
       <summary>「自動では取り込めませんでした」と出た</summary>
       <div class="in">
         <p>同じ場所を、本家と自分の両方が直していたときに出ます。<b>何も変わっていないので、安心してください。</b>自分の直しは消えていません。</p>
         <p>Claude Code に「本家の更新を取り込んで」と頼みます。どちらの直しを残すかを、AI が聞いてきます。</p>
       </div>
     </details>
-    <details>
+    <details data-search data-cat="困ったとき" data-syn="動かない 依頼 反応しない 未接続 処理 見張り">
       <summary>送った依頼が動かない</summary>
       <div class="in">
         <p>Claude Code に「<span class="nw">design-tuner</span> の依頼を処理して」と伝えます。パネルの下に「AI 未接続」と出ているときは、依頼を見張る仕組みが止まっています。「編集モード起動して」と頼むと、見張りも起動します。</p>
       </div>
     </details>
-    <details>
+    <details data-search data-cat="困ったとき" data-syn="戻す 元に戻す バックアップ 復元">
       <summary>前の状態に戻したい</summary>
       <div class="in">
         <p>Claude Code に頼んでください。「パネルに反映する」で入れ替える前のファイルは、サイトの <code>design-tuner/data/backup/</code> の中に、日時の付いたフォルダ（<code>tool_日時</code>）で残っています。AI がそこから戻します。</p>
       </div>
     </details>
-    <details>
+    <details data-search data-cat="困ったとき" data-syn="戻す 本家 toolRepo 写しをやめる">
       <summary>本家の版に戻したい</summary>
       <div class="in">
         <p>Claude Code に「<span class="nw">design-tuner</span> の toolRepo の設定を外して、本家の最新にして」と頼みます。写しを使う設定（<code>design-tuner/data/config.json</code> の <code>toolRepo</code>）を外して、本家の版に入れ替えます。自分の GitHub にある写しは、そのまま残ります。</p>
       </div>
     </details>
+  </div>
+</section>
+
+<section id="panel-help" class="alt">
+  <div class="wrap">
+    <h2>パネルのヘルプ（全項目）</h2>
+    <p>パネルの「？」に入っているヘルプと、同じ内容です。上の検索からも探せます。</p>
+    <div id="panel-help-list" class="phhelp"></div>
   </div>
 </section>
 
@@ -422,7 +640,7 @@ push と、本家への取り込み依頼は、私に確認してから行って
   </div>
 </footer>
 
-<a class="totop" href="#top">TOPへ戻る</a>
+<div class="fabs"><button type="button" id="help-open" aria-haspopup="dialog">ヘルプ</button><a class="totop" href="#top">TOPへ戻る</a></div>
 <div class="sr" role="status" aria-live="polite" id="live"></div>
 
 <script>
@@ -435,7 +653,7 @@ push と、本家への取り込み依頼は、私に確認してから行って
     var ok=false;try{ok=document.execCommand('copy');}catch(e){}
     document.body.removeChild(ta);return ok;
   }
-  document.querySelectorAll('button.copy').forEach(function(btn){
+  document.querySelectorAll('button.copy[data-target]').forEach(function(btn){
     btn.addEventListener('click',function(){
       var text=document.getElementById(btn.dataset.target).textContent;
       var done=function(ok){

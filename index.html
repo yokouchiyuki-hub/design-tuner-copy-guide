@@ -156,6 +156,11 @@
   .vctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
   .vctl button{font:inherit;font-size:15px;font-weight:700;line-height:1.4;min-height:44px;padding:8px 14px;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;cursor:pointer}
   .vctl button:hover{background:var(--blue-soft)}
+  dialog.vbig{width:max-content;max-width:none;max-height:none;padding:0;border:0;border-radius:14px;background:#fff;overflow:hidden}
+  dialog.vbig::backdrop{background:rgba(31,35,40,.75)}
+  .vbig-in{padding:8px;display:flex;flex-direction:column}
+  .vbig video{display:block;width:min(calc(100vw - 32px),calc((100vh - 150px)*1.42));width:min(calc(100vw - 32px),calc((100dvh - 150px)*1.42));height:auto;aspect-ratio:1280/900;border-radius:8px;cursor:pointer}
+  .vbig-x{align-self:flex-end;width:44px;height:44px;margin-bottom:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
   .video-item video.jsctl{cursor:pointer}
   .help-q .help-lab{display:block;font-weight:700;margin:0 0 4px}
   .vsteps{margin:10px 0 0;padding-left:1.6em}

@@ -9,7 +9,25 @@
   /* ---------- 動画：画面に入ったら再生、外れたら止める。操作ボタンは映像の外に置く（JS が動くときだけ） ---------- */
   var vids = $$('.video-item video');
   var userPaused = new WeakMap();
-  function fsOf(v) { return document.fullscreenElement || document.webkitFullscreenElement; }
+  /* 大きく見る：ページの上に重ねて出す（全画面の機能に頼らないので、どのブラウザでも同じに動く） */
+  function openBig(src, opener, done) {
+    var v = h('video', { playsinline: '', 'aria-label': src.getAttribute('aria-label') || '', poster: src.getAttribute('poster') });
+    v.muted = true; v.loop = true; v.src = src.currentSrc || src.src;
+    var t = src.currentTime; v.addEventListener('loadedmetadata', function () { v.currentTime = t; }, { once: true });
+    var tog = h('button', { type: 'button', text: '止める' }), rst = h('button', { type: 'button', text: '最初から' });
+    var x = h('button', { type: 'button', class: 'vbig-x', text: '×', 'aria-label': '閉じる' });
+    var d = h('dialog', { class: 'vbig', 'aria-label': '動画を大きく見る' }, [h('div', { class: 'vbig-in' }, [x, v, h('div', { class: 'vctl' }, [tog, rst])])]);
+    function play() { var r = v.play(); if (r && r.catch) r.catch(function () {}); }
+    function toggle() { if (v.paused) play(); else v.pause(); }
+    function label() { tog.textContent = v.paused ? '再生' : '止める'; }
+    v.addEventListener('play', label); v.addEventListener('pause', label);
+    tog.addEventListener('click', toggle); v.addEventListener('click', toggle);
+    rst.addEventListener('click', function () { v.currentTime = 0; play(); });
+    x.addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.addEventListener('close', function () { v.pause(); d.remove(); opener.focus({ preventScroll: true }); done(); });
+    document.body.appendChild(d); d.showModal(); play();
+  }
   vids.forEach(function (v) {
     v.removeAttribute('controls'); v.classList.add('jsctl');
     var tog = h('button', { type: 'button', text: '止める', 'aria-label': 'この動画を止める' });
@@ -28,15 +46,8 @@
     tog.addEventListener('click', toggle);
     v.addEventListener('click', toggle);
     rst.addEventListener('click', function () { v.currentTime = 0; play(); });
-    big.addEventListener('click', function () {
-      if (v.requestFullscreen) v.requestFullscreen().catch(function () {});
-      else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen();
-      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();   /* iOS Safari */
-      var r = v.play(); if (r && r.catch) r.catch(function () {});
-    });
+    big.addEventListener('click', function () { var wasPaused = v.paused; v.pause(); openBig(v, big, function () { if (!wasPaused) play(); }); });
     v.addEventListener('play', label); v.addEventListener('pause', label);
-    document.addEventListener('fullscreenchange', function () { v.controls = fsOf() === v; });
-    document.addEventListener('webkitfullscreenchange', function () { v.controls = fsOf() === v; });
     label();
   });
   if ('IntersectionObserver' in window && !reduce) {
@@ -44,7 +55,7 @@
       es.forEach(function (e) {
         var v = e.target;
         if (e.isIntersecting && e.intersectionRatio >= 0.5) { if (!userPaused.get(v)) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
-        else if (!v.paused && fsOf() !== v) v.pause();
+        else if (!v.paused) v.pause();
       });
     }, { threshold: [0, 0.5] });
     vids.forEach(function (v) { vio.observe(v); });

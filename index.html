@@ -99,6 +99,10 @@
     .copybox .bar{flex-wrap:wrap}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  p,li,dd{text-wrap:pretty}
+  nav.toc .wrap{scrollbar-width:none}
+  nav.toc .wrap::-webkit-scrollbar{display:none}
+  @media (min-width:641px){nav.toc .wrap{flex-wrap:wrap;overflow:visible}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -166,7 +170,7 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
     <figure class="diagram">
       <svg viewBox="0 0 380 470" role="img" aria-labelledby="dgt dgd" xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans, Yu Gothic UI, Meiryo, system-ui, sans-serif">
         <title id="dgt">本家と写しとパネルの関係</title>
-        <desc id="dgd">本家から自分の写しへ、パネルの更新で新しい直しが届きます。写しから自分のサイトのパネルへ、パネルに反映するで入れ替わります。自分の写しから本家へは、取り込み依頼を出せます。</desc>
+        <desc id="dgd">「パネルに反映する」を1回押すと、本家の新しい直しが自分の写しに入り、そのまま自分のサイトのパネルにも届きます。自分の写しから本家へは、取り込み依頼を出せます。</desc>
         <defs>
           <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6feb"/></marker>
           <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker>
@@ -176,9 +180,9 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
         <text x="26" y="70" font-size="18" fill="#1f2328">みんなで使っている</text>
         <text x="26" y="92" font-size="18" fill="#1f2328">元の design-tuner</text>
 
-        <line x1="40" y1="106" x2="40" y2="176" stroke="#57606a" stroke-width="3" marker-end="url(#ag)"/>
-        <text x="56" y="136" font-size="18" fill="#1f2328">「パネルの更新」で</text>
-        <text x="56" y="160" font-size="18" fill="#1f2328">新しい直しが届く</text>
+        <line x1="40" y1="106" x2="40" y2="176" stroke="#1f6feb" stroke-width="3" marker-end="url(#ah)"/>
+        <text x="56" y="136" font-size="18" fill="#1f2328">「パネルに反映する」を</text>
+        <text x="56" y="160" font-size="18" fill="#1f2328">1回押すと、写しに入り</text>
 
         <rect x="10" y="180" width="290" height="92" rx="12" fill="#ddf4ff" stroke="#1f6feb" stroke-width="2"/>
         <text x="26" y="214" font-size="20" font-weight="700" fill="#1f2328">自分の写し</text>
@@ -186,8 +190,8 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
         <text x="26" y="262" font-size="18" fill="#1f2328">（自分の GitHub）</text>
 
         <line x1="40" y1="276" x2="40" y2="346" stroke="#1f6feb" stroke-width="3" marker-end="url(#ah)"/>
-        <text x="56" y="306" font-size="18" fill="#1f2328">「パネルに反映する」</text>
-        <text x="56" y="330" font-size="18" fill="#1f2328">で入れ替わる</text>
+        <text x="56" y="306" font-size="18" fill="#1f2328">そのまま、パネルにも</text>
+        <text x="56" y="330" font-size="18" fill="#1f2328">届く</text>
 
         <rect x="10" y="350" width="290" height="92" rx="12" fill="#fff" stroke="#1f6feb" stroke-width="2"/>
         <text x="26" y="384" font-size="20" font-weight="700" fill="#1f2328">自分のサイトのパネル</text>
@@ -212,7 +216,7 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
     <ul>
       <li><b>Claude Code</b>（デスクトップアプリ・ターミナル・VS Code のどれでも）</li>
       <li><b>Node.js 18 以上</b>（追加のものは要りません）</li>
-      <li><b>GitHub のアカウント</b>（無料）と、このパソコンで GitHub にログインできていること。確認は、Claude Code に「GitHub にログインできているか確認して」と頼めば済みます。ログインが必要なときは、Claude Code が <code>gh auth login</code> という操作を案内します。<b>パスワードは AI に教えず、自分で入力してください。</b></li>
+      <li><b>GitHub のアカウント</b>（無料）と、このパソコンで GitHub にログインできていること（<code>gh</code> という無料の道具を使います。入っていなければ、Claude Code が入れ方を案内します）。確認は、Claude Code に「GitHub にログインできているか確認して」と頼めば済みます。ログインが必要なときは、Claude Code が <code>gh auth login</code> という操作を案内します。<b>パスワードは AI に教えず、自分で入力してください。</b></li>
     </ul>
     <div class="box warn">
       <p><b>注意：写しは、誰でも見られる状態で作られます。</b>お客様の情報や社外秘のことは、写しに書かないでください。</p>
@@ -307,6 +311,7 @@ push と、本家への取り込み依頼は、私に確認してから行って
       <li>
         <h3>「本家に取り込み依頼を出す」を押す</h3>
         <p>「ツール改善」タブのボタンです。確認の画面が出るので、よければ進みます。自分の GitHub への送信も、ここで一緒に行われます。依頼を出したあとは、同じ場所に「取り込み依頼 #番号（状態：受付中）」と出ます。</p>
+        <p><b>出し終えたら、Claude Code に「写しを main に戻して、パネルも入れ直して」と頼みます。</b>依頼用の作業場所のままだと、自分だけの直しが入っていないパネルになります（直しは消えていません。戻せば元どおりです）。</p>
       </li>
       <li>
         <h3>本家の管理者が中身を見て、取り込む</h3>
@@ -321,10 +326,6 @@ push と、本家への取り込み依頼は、私に確認してから行って
       <p><b>取り込まれただけでは、パネルは自動では変わりません。</b></p>
       <p>本家に入ったあと、それぞれが自分のパネルで「パネルに反映する」を押して、はじめて画面に届きます。自分が出した直しも同じです。</p>
     </div>
-    <figure class="shot">
-      <img src="img/panel-pr.webp" width="680" height="919" loading="lazy" alt="「ツール改善」タブの下のほうに、「本家（chiba-prh/design-tuner）への取り込み依頼」の欄があり、「本家に取り込み依頼を出す」のボタンがある。">
-      <figcaption>作業用のブランチに直しが1件ある状態です。「本家に取り込み依頼を出す」が押せます。</figcaption>
-    </figure>
     <h3>向いている直し・向かない直し</h3>
     <ul>
       <li><b>向いている：</b>パネルの不具合の修正、だれにとっても使いやすくなる改善。</li>
@@ -346,6 +347,12 @@ push と、本家への取り込み依頼は、私に確認してから行って
           <li>反映が終わると、パネルが自動で入れ替わります。変わらないときは、ブラウザを再読み込みします。</li>
         </ol>
         <p>押せない・止まるときは、次のとおりです。「AI が直している途中です。終わってから反映できます。」と出たときは、AI の作業が終わるのを待ちます。「先に保存してください」と出たときは、保存していない調整を保存してから押します。</p>
+      </div>
+    </details>
+    <details>
+      <summary>自分で変えたところが、パネルから消えた</summary>
+      <div class="in">
+        <p>写しが、依頼用の作業場所のままになっていることがあります。直しは消えていません。Claude Code に「写しを main に戻して、パネルも入れ直して」と頼みます。</p>
       </div>
     </details>
     <details>
